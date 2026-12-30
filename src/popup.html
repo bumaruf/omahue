@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Omahue</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>omahue</header>
+
+    <form id="themes">
+      <div id="follow"></div>
+
+      <section id="setup" hidden>
+        <div id="accessStep">
+          <p>To read your Omarchy theme, turn on <b>Allow access to file URLs</b> in the extension details, then reload your Notion tabs.</p>
+          <button type="button" id="openDetails">Open extension details</button>
+        </div>
+        <div id="homeStep">
+          <label for="home">Your home folder</label>
+          <div class="row">
+            <input id="home" placeholder="/home/you" spellcheck="false" autocomplete="off" />
+            <button type="button" id="connect">Connect</button>
+          </div>
+          <p id="homeError" role="alert"></p>
+        </div>
+      </section>
+
+      <h2>Dark</h2>
+      <div id="dark"></div>
+      <h2>Light</h2>
+      <div id="light"></div>
+      <h2>Off</h2>
+      <div id="off"></div>
+    </form>
+
+    <footer>Set Notion's appearance to <b>Use system setting</b>. A dark theme only shows in dark mode, a light one in light mode.</footer>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
