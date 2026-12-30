@@ -1,7 +1,7 @@
 // Owns the state. The page only ever receives finished CSS, in storage.css.
 
 import { buildNotionCss } from "./notion-css.js";
-import { normalizeHome, readOmarchyTheme } from "./omarchy.js";
+import { readOmarchyTheme } from "./omarchy.js";
 import { THEMES } from "./themes.js";
 
 // theme is "omarchy", "none" or the id of a bundled theme.
@@ -18,9 +18,9 @@ const update = async (changes = {}) => {
   let connected = false;
 
   // When the read fails, the last known theme stays on.
-  if (state.theme === "omarchy" && state.home) {
+  if (state.theme === "omarchy") {
     try {
-      state.omarchy = await readOmarchyTheme(state.home);
+      Object.assign(state, await readOmarchyTheme(state.home));
       connected = true;
     } catch {}
   }
@@ -44,10 +44,6 @@ const enqueue = (changes) => {
 const handlers = {
   sync: () => enqueue(),
   chooseTheme: ({ theme }) => enqueue({ theme }),
-  setHome: ({ home }) => {
-    const normalized = normalizeHome(home);
-    return enqueue(normalized ? { home: normalized } : {});
-  },
 };
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {

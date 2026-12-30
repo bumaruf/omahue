@@ -2,7 +2,7 @@ import assert from "node:assert";
 import { test } from "node:test";
 import { contrast, mix } from "../src/color.js";
 import { buildNotionCss } from "../src/notion-css.js";
-import { normalizeHome, themeLabel } from "../src/omarchy.js";
+import { parseFolders, readOmarchyTheme, themeLabel } from "../src/omarchy.js";
 import { parsePalette } from "../src/palette.js";
 import { THEMES } from "../src/themes.js";
 
@@ -40,13 +40,36 @@ test("mixes colors", () => {
   assert.equal(mix("#ffffff", 50, "#000000"), "#808080");
 });
 
-test("accepts a user name or a home folder", () => {
-  assert.equal(normalizeHome("ana"), "/home/ana");
-  assert.equal(normalizeHome(" /home/ana/ "), "/home/ana");
-  assert.equal(normalizeHome("file:///home/ana"), "/home/ana");
-  for (const bad of ["", "~", "/", "/etc", "/home/"]) {
-    assert.equal(normalizeHome(bad), null, bad);
-  }
+test("lists the folders in a Chrome directory page", () => {
+  const html = `<script>addRow("ana","ana",1,4096,"4 kB",0,"");</script>
+    <script>addRow("notes.txt","notes.txt",0,12,"12 B",0,"");</script>
+    <script>addRow("jo\\u00E3o \\"x\\"","jo%C3%A3o%20%22x%22",1,0,"",0,"");</script>`;
+  assert.deepEqual(parseFolders(html), ["ana", 'joão "x"']);
+  assert.deepEqual(parseFolders(""), []);
+});
+
+test("finds the theme in /home and stays with that user", async (t) => {
+  const colors = 'background = "#000000"\nforeground = "#ffffff"';
+  const current = ".local/state/omarchy/current";
+  const files = {
+    "/home/": 'addRow("ana","ana",1,0);addRow("bia","bia",1,0);',
+    [`/home/bia/${current}/theme/colors.toml`]: colors,
+    [`/home/bia/${current}/theme.name`]: "nord\n",
+  };
+  t.mock.method(globalThis, "fetch", async (url) => {
+    const text = files[url.replace("file://", "")];
+    if (text === undefined) throw new TypeError("Failed to fetch");
+    return { text: async () => text };
+  });
+
+  const found = await readOmarchyTheme("");
+  assert.equal(found.home, "/home/bia");
+  assert.equal(found.omarchy.name, "Nord");
+  assert.equal((await readOmarchyTheme("/home/renamed")).home, "/home/bia");
+  await assert.rejects(readOmarchyTheme("/home/ana"));
+
+  files[`/home/bia/${current}/theme/colors.toml`] = "backgr";
+  await assert.rejects(readOmarchyTheme("/home/bia"));
 });
 
 test("names themes from their folder", () => {

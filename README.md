@@ -12,8 +12,7 @@ For Chrome, Chromium, Brave and other Chromium browsers:
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the repo folder. Keep the folder afterwards.
 4. In the extension's **Details**, check that **Allow access to file URLs** is on.
-5. Reload the Notion tabs that were already open.
-6. Click the Omahue icon, enter your home folder (such as `/home/you`) and click **Connect**.
+5. Reload the Notion tabs that were already open. They now follow your Omarchy theme. Click the Omahue icon to pick another one.
 
 In Notion, set Settings → Preferences → Appearance to **Use system setting**. A dark theme only shows while Notion is in dark mode, and a light theme only in light mode. Omarchy switches the system mode along with the theme.
 
@@ -21,7 +20,7 @@ It works in the browser, not in the Notion desktop app.
 
 ## File access
 
-An extension can only read a file if you allow access to file URLs, and Chrome grants that for **all** local files, even though the manifest asks for one folder. Omahue reads two files, both in `src/omarchy.js`:
+An extension can only read a file if you allow access to file URLs, and Chrome grants that for **all** local files, even though the manifest only asks for `/home`. Omahue lists the folders in `/home` to find yours, then reads two files, all in `src/omarchy.js`:
 
 - `~/.local/state/omarchy/current/theme/colors.toml`
 - `~/.local/state/omarchy/current/theme.name`

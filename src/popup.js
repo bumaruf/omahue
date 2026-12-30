@@ -1,4 +1,3 @@
-import { normalizeHome } from "./omarchy.js";
 import { THEMES } from "./themes.js";
 
 const $ = (selector) => document.querySelector(selector);
@@ -48,7 +47,7 @@ const paint = (palette) => {
 const render = async (state) => {
   if (!state) return;
   const fileAccess = await chrome.extension.isAllowedFileSchemeAccess();
-  const { theme, home, omarchy, connected } = state;
+  const { theme, omarchy, connected } = state;
   const following = theme === "omarchy";
 
   $("#follow").replaceChildren(
@@ -63,25 +62,11 @@ const render = async (state) => {
 
   $("#setup").hidden = !following || connected;
   $("#accessStep").hidden = fileAccess;
-  $("#homeStep").hidden = !fileAccess;
-  if (document.activeElement !== $("#home")) $("#home").value = home;
-  $("#homeError").textContent =
-    following && home && fileAccess && !connected
-      ? `No Omarchy theme found in ${home}. Check the folder and try again.`
-      : "";
+  $("#notFound").hidden = !fileAccess;
 
   paint(
     following ? omarchy?.palette : THEMES.find(({ id }) => id === theme)?.palette
   );
-};
-
-const connect = async () => {
-  const home = $("#home").value;
-  if (!normalizeHome(home)) {
-    $("#homeError").textContent = "Enter a folder such as /home/you.";
-    return;
-  }
-  render(await send({ type: "setHome", home }));
 };
 
 for (const theme of THEMES) {
@@ -95,11 +80,6 @@ $("#themes").addEventListener("change", async ({ target }) => {
   await render(state);
   $("input[name=theme]:checked").focus();
 });
-$("#themes").addEventListener("submit", (event) => {
-  event.preventDefault();
-  connect();
-});
-$("#connect").addEventListener("click", connect);
 $("#openDetails").addEventListener("click", () =>
   chrome.tabs.create({ url: `chrome://extensions/?id=${chrome.runtime.id}` })
 );

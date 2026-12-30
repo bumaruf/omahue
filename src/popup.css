@@ -105,26 +105,6 @@ p {
   background: var(--surface);
 }
 
-#setup label {
-  display: block;
-  margin-bottom: 6px;
-}
-
-.row {
-  display: flex;
-  gap: 8px;
-}
-
-#home {
-  flex: 1;
-  min-width: 0;
-  padding: 6px 8px;
-  border: 1px solid var(--line);
-  background: var(--background);
-  color: inherit;
-  font: inherit;
-}
-
 button {
   padding: 6px 10px;
   border: 1px solid var(--accent);
@@ -138,12 +118,8 @@ button:hover {
   background: color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
-#homeError {
-  margin: 8px 0 0;
-}
-
-#homeError:empty {
-  display: none;
+#setup p:last-child {
+  margin: 0;
 }
 
 footer {
