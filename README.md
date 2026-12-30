@@ -1,14 +1,29 @@
-<img src="icons/icon.svg" width="64" alt="" />
+<div align="center">
+
+<img src="icons/icon.svg" width="72" alt="" />
 
 # Omahue
 
-Themes for [Notion](https://www.notion.com), synced with [Omarchy](https://omarchy.org). Change your Omarchy theme and the open Notion tabs follow within a couple of seconds. You can also pick one of the 24 Omarchy themes and keep it, which works on any system.
+**Themes for Notion, synced with Omarchy.**
+
+[![Test](https://github.com/bumaruf/omahue/actions/workflows/test.yml/badge.svg)](https://github.com/bumaruf/omahue/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-7aa2f7)](LICENSE)
+
+<img src="docs/preview.png" alt="The Omahue popup following four Omarchy themes: Tokyo Night, Gruvbox, Everforest and Catppuccin Latte" />
+
+</div>
+
+Change your [Omarchy](https://omarchy.org) theme and the open [Notion](https://www.notion.com) tabs follow within a couple of seconds.
+
+- **Nothing to configure.** Omahue finds your current theme by itself.
+- **Your own themes work too.** The colors are read from the theme, not from a fixed list.
+- **Or keep one theme.** Pick any of the 24 Omarchy themes, on any system.
 
 ## Install
 
 For Chrome, Chromium, Brave and other Chromium browsers:
 
-1. Clone or download this repo.
+1. Clone this repo: `git clone https://github.com/bumaruf/omahue`
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Click **Load unpacked** and choose the repo folder. Keep the folder afterwards.
 4. In the extension's **Details**, check that **Allow access to file URLs** is on.
@@ -27,7 +42,7 @@ An extension can only read a file if you allow access to file URLs, and Chrome g
 
 It makes no network requests, and your settings stay in the browser. If you only use fixed themes, you can leave file access off.
 
-Themes you made or installed work too, because the colors are read from the file. While a Notion tab is visible the files are read every two seconds, and never otherwise.
+While a Notion tab is visible the files are read every two seconds, and never otherwise.
 
 ## Development
 
@@ -40,8 +55,12 @@ No dependencies and no build step.
 - `node tools/import-themes.mjs` refreshes the bundled themes from an Omarchy install.
 - `npm run build` creates `build/omahue.zip`.
 
+## Contributing
+
+Issues and pull requests are welcome. If a color looks wrong in Notion, open an issue with a screenshot and the name of your theme.
+
 ## Credits
 
-Omahue grew out of [NotionThemes](https://github.com/notionblog/NotionThemes) by Yudax. The palettes come from [Omarchy](https://github.com/basecamp/omarchy). MIT licensed.
+Omahue grew out of [NotionThemes](https://github.com/notionblog/NotionThemes) by Yudax. The palettes come from [Omarchy](https://github.com/omacom/omarchy). MIT licensed.
 
 Not affiliated with Notion or Omarchy. Notion is a trademark of Notion Labs, Inc.
